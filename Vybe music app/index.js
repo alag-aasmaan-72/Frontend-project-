@@ -347,3 +347,19 @@ all_artist.forEach(i => {
 
     });
 });
+
+
+// About Me: show a short introduction when the navbar item is clicked.
+const aboutMe = document.querySelector(".li2");
+
+aboutMe.addEventListener("click", () => {
+    alert(
+        "Hi, I'm Aman Kumar Yadav!\n\n" +
+        "I'm an engineering student interested in building practical technology. " +
+        "I work across robotics, embedded systems, control systems, and software development.\n\n" +
+        "I have worked on projects including a self-balancing robot, a rotary inverted pendulum, " +
+        "and web applications. I also completed a Robotics Engineering internship at e-Yantra, IIT Bombay.\n\n" +
+        "I enjoy learning, solving challenging problems, and turning ideas into working projects.\n\n" +
+        "Thanks for visiting!"
+    );
+});
