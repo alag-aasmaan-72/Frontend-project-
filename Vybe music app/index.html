@@ -31,8 +31,47 @@
 
       <!----------------navbar------------------------------->
 
-    
-    
+    <!-- Interactive About Me modal -->
+    <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
+      <section class="about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <button class="about-close" id="aboutClose" aria-label="Close About Me">&times;</button>
+        <div class="about-heading">
+          <span class="about-kicker">THE PERSON BEHIND THE PROJECTS</span>
+          <h2 id="aboutTitle">A little about <span>Aman.</span></h2>
+          <p>Engineer by curiosity. Builder by choice.</p>
+        </div>
+        <div class="about-tabs" role="tablist" aria-label="About Aman sections">
+          <button class="about-tab active" role="tab" aria-selected="true" data-tab="intro">Overview</button>
+          <button class="about-tab" role="tab" aria-selected="false" data-tab="journey">Journey</button>
+          <button class="about-tab" role="tab" aria-selected="false" data-tab="toolkit">Toolkit</button>
+        </div>
+        <div class="about-panel active" id="panel-intro" role="tabpanel">
+          <p class="about-lead">Hi, I'm Aman Kumar Yadav.</p>
+          <p>I'm an engineering student who enjoys turning ideas into things that work. My interests span robotics, embedded systems, control engineering and software development.</p>
+          <div class="about-facts">
+            <div><span>FOCUS</span><strong>Robotics & Software</strong></div>
+            <div><span>APPROACH</span><strong>Learn · Build · Improve</strong></div>
+          </div>
+        </div>
+        <div class="about-panel" id="panel-journey" role="tabpanel" hidden>
+          <p class="about-lead">From circuits to complete systems.</p>
+          <div class="about-timeline">
+            <div><span class="timeline-dot"></span><section><strong>Robotics Engineer Intern</strong><small>e-Yantra · IIT Bombay · May–July 2026</small><p>Worked with embedded systems, sensing, actuation and control, including balancing-robot work.</p></section></div>
+            <div><span class="timeline-dot"></span><section><strong>Independent projects</strong><small>Robotics · Web development</small><p>Built projects such as a self-balancing robot, rotary inverted pendulum and full-stack authentication platform.</p></section></div>
+          </div>
+        </div>
+        <div class="about-panel" id="panel-toolkit" role="tabpanel" hidden>
+          <p class="about-lead">Things I like working with.</p>
+          <div class="about-tags">
+            <span>C++</span><span>Python</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>MongoDB</span><span>Arduino</span><span>ESP32</span><span>PID Control</span><span>OpenCV</span><span>YOLO</span><span>CoppeliaSim</span>
+          </div>
+        </div>
+        <div class="about-footer">
+          <span>Thanks for stopping by.</span>
+          <a href="https://github.com/alag-aasmaan-72" target="_blank" rel="noopener noreferrer">Explore my GitHub <span>↗</span></a>
+        </div>
+      </section>
+    </div>
 
     <section id="home">
 
