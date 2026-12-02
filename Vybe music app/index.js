@@ -349,17 +349,54 @@ all_artist.forEach(i => {
 });
 
 
-// About Me: show a short introduction when the navbar item is clicked.
+// Interactive About Me modal
 const aboutMe = document.querySelector(".li2");
+const aboutOverlay = document.querySelector("#aboutOverlay");
+const aboutClose = document.querySelector("#aboutClose");
+const aboutTabs = document.querySelectorAll(".about-tab");
+const aboutPanels = document.querySelectorAll(".about-panel");
 
-aboutMe.addEventListener("click", () => {
-    alert(
-        "Hi, I'm Aman Kumar Yadav!\n\n" +
-        "I'm an engineering student interested in building practical technology. " +
-        "I work across robotics, embedded systems, control systems, and software development.\n\n" +
-        "I have worked on projects including a self-balancing robot, a rotary inverted pendulum, " +
-        "and web applications. I also completed a Robotics Engineering internship at e-Yantra, IIT Bombay.\n\n" +
-        "I enjoy learning, solving challenging problems, and turning ideas into working projects.\n\n" +
-        "Thanks for visiting!"
-    );
+function openAbout() {
+    aboutOverlay.classList.add("show");
+    aboutOverlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    aboutClose.focus();
+}
+
+function closeAbout() {
+    aboutOverlay.classList.remove("show");
+    aboutOverlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    aboutMe.querySelector("h2").focus();
+}
+
+aboutMe.addEventListener("click", openAbout);
+aboutClose.addEventListener("click", closeAbout);
+
+aboutOverlay.addEventListener("click", (event) => {
+    if (event.target === aboutOverlay) closeAbout();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && aboutOverlay.classList.contains("show")) {
+        closeAbout();
+    }
+});
+
+aboutTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+        const selectedPanel = tab.dataset.tab;
+
+        aboutTabs.forEach((item) => {
+            const isActive = item === tab;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-selected", String(isActive));
+        });
+
+        aboutPanels.forEach((panel) => {
+            const isActive = panel.id === `panel-${selectedPanel}`;
+            panel.classList.toggle("active", isActive);
+            panel.hidden = !isActive;
+        });
+    });
 });
