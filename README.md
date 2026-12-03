@@ -1,8 +1,9 @@
 # Frontend-project-   
 
+
 Link - https://vybeapp-cqqshu8de-be-pro2.vercel.app/
 
-# VYBE — Music for Every Moment
+# VYBE — Music for Every Moment of Life 
 
 **VYBE** is a frontend music web application designed to deliver an engaging and visually appealing music-listening experience. It features a modern user interface, interactive elements, and a music-focused design, built entirely using **HTML, CSS, and Vanilla JavaScript**.
 
